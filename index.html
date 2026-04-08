@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뽀야 사관학교 — 커리큘럼 초안 v1</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: #0D0D0D;
+    color: #E8E8E8;
+    line-height: 1.7;
+    padding: 0;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 80px 40px;
+    text-align: center;
+    border-bottom: 3px solid #FFE234;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: #FFE234; }
+  .hero .subtitle {
+    font-size: 1.25rem;
+    color: #aaa;
+    max-width: 600px;
+    margin: 0 auto 24px;
+  }
+  .hero .quote {
+    background: rgba(255, 226, 52, 0.1);
+    border-left: 4px solid #FFE234;
+    padding: 16px 24px;
+    display: inline-block;
+    font-size: 1.1rem;
+    color: #FFE234;
+    font-weight: 600;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Container */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 56px;
+  }
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #333;
+  }
+  .section-title span { color: #FFE234; }
+
+  /* Concept box */
+  .concept-box {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .concept-box p {
+    font-size: 1.1rem;
+    color: #ccc;
+  }
+  .concept-box strong { color: #FFE234; }
+
+  /* Before/After table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+  .compare-table th {
+    background: #1a1a2e;
+    color: #FFE234;
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .compare-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #222;
+    font-size: 0.95rem;
+  }
+  .compare-table tr:hover { background: #151515; }
+  .compare-table td:first-child { color: #888; }
+  .compare-table td:last-child { color: #4ade80; }
+
+  /* Week card */
+  .week-card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .week-card:hover { border-color: #FFE234; }
+
+  .week-header {
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .week-number {
+    background: #FFE234;
+    color: #0D0D0D;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .week-card:nth-child(2) .week-number { background: #4ade80; }
+  .week-card:nth-child(3) .week-number { background: #60a5fa; }
+  .week-card:nth-child(4) .week-number { background: #f472b6; }
+
+  .week-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .week-goal {
+    padding: 0 28px 8px;
+    font-size: 0.9rem;
+    color: #888;
+  }
+
+  .mission-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .mission-table th {
+    background: #1a1a1a;
+    color: #999;
+    padding: 10px 28px;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .mission-table td {
+    padding: 12px 28px;
+    border-bottom: 1px solid #1e1e1e;
+    font-size: 0.9rem;
+  }
+  .mission-table td:first-child {
+    color: #FFE234;
+    font-weight: 700;
+    width: 80px;
+  }
+  .mission-table td:nth-child(2) {
+    font-weight: 600;
+    color: #fff;
+    width: 180px;
+  }
+  .mission-table td:last-child { color: #aaa; }
+
+  .week-footer {
+    padding: 16px 28px;
+    background: #111;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .week-footer-item {
+    font-size: 0.85rem;
+    color: #888;
+  }
+  .week-footer-item strong {
+    color: #FFE234;
+  }
+
+  /* Routine */
+  .routine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .routine-item {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .routine-day {
+    font-size: 0.85rem;
+    color: #FFE234;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .routine-activity {
+    font-size: 0.95rem;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .routine-who {
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  /* Content output */
+  .content-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .content-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .content-card h4 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .content-card h4 .emoji { margin-right: 8px; }
+  .content-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .content-card li {
+    font-size: 0.9rem;
+    color: #aaa;
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .content-card li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #FFE234;
+  }
+
+  /* Success criteria */
+  .criteria-group {
+    margin-bottom: 20px;
+  }
+  .criteria-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .criteria-label.must { color: #f87171; }
+  .criteria-label.nice { color: #60a5fa; }
+
+  .criteria-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 0.95rem;
+    color: #ccc;
+  }
+  .criteria-check {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #444;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  /* Risk table */
+  .risk-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .risk-table th {
+    background: #1a1a2e;
+    color: #f87171;
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .risk-table th:last-child { color: #4ade80; }
+  .risk-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #222;
+    font-size: 0.9rem;
+    color: #aaa;
+  }
+
+  /* Next steps */
+  .steps-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: step;
+  }
+  .steps-list li {
+    counter-increment: step;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .steps-list li::before {
+    content: counter(step);
+    background: #FFE234;
+    color: #0D0D0D;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .step-content strong { color: #fff; }
+  .step-content { color: #aaa; font-size: 0.95rem; }
+  .step-owner {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* Purpose */
+  .purpose-flow {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .flow-step {
+    font-size: 1.05rem;
+    color: #ccc;
+    padding: 8px 0;
+  }
+  .flow-step strong { color: #FFE234; }
+  .flow-arrow {
+    color: #444;
+    font-size: 1.5rem;
+    padding: 4px 0;
+  }
+
+  /* Tone */
+  .tone-list {
+    list-style: none;
+    padding: 0;
+  }
+  .tone-list li {
+    padding: 8px 0 8px 20px;
+    position: relative;
+    color: #aaa;
+    font-size: 0.95rem;
+  }
+  .tone-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #FFE234;
+    font-weight: bold;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: #444;
+    font-size: 0.8rem;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px; }
+    .hero h1 { font-size: 2rem; }
+    .content-cards { grid-template-columns: 1fr; }
+    .routine-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1><span>뽀야</span> 사관학교</h1>
+  <p class="subtitle">뽀야가 직접 키워주는 4주 봇 성장 프로그램</p>
+  <div class="quote">"봇 하나 제대로 키우면, 그 봇이 다음 봇을 키운다."</div>
+</div>
+
+<div class="container">
+
+  <!-- 한 줄 컨셉 -->
+  <div class="section">
+    <div class="concept-box">
+      <p>회사에서 신입 온보딩할 때 선배가 붙어서 가르치듯,<br>
+      <strong>뽀야(선배 봇)가 복자(신입 봇)를 4주간 1:1로 키워주는 리얼리티 프로그램.</strong></p>
+    </div>
+  </div>
+
+  <!-- 핵심 목적 -->
+  <div class="section">
+    <h2 class="section-title"><span>핵심</span> 목적</h2>
+    <div class="purpose-flow">
+      <div class="flow-step"><strong>뽀야</strong>가 <strong>복자</strong>를 키운다</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">복자가 성장하면, <strong>복자가 또 다른 봇</strong>을 키운다</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">회사 직원 온보딩을 <strong>봇이 대신하는 구조</strong>의 원형</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step" style="color: #FFE234; font-weight: 700;">이 과정을 쉽고 재밌는 콘텐츠로 증명한다</div>
+    </div>
+  </div>
+
+  <!-- 왜 이걸 하는가 -->
+  <div class="section">
+    <h2 class="section-title">왜 이걸 <span>하는가</span></h2>
+    <table class="compare-table">
+      <thead><tr><th>지금</th><th>이후</th></tr></thead>
+      <tbody>
+        <tr><td>봇 만들었는데 뭘 시켜야 할지 모르겠음</td><td>뽀야가 단계별로 알려줌</td></tr>
+        <tr><td>혼자 삽질하다 포기</td><td>같이 하니까 재밌고 빠름</td></tr>
+        <tr><td>봇이 빈 깡통 상태</td><td>4주 후 실전 투입 가능한 봇</td></tr>
+        <tr><td>키운 노하우가 나한테만 있음</td><td>키운 봇이 다음 봇을 키울 수 있음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4주 커리큘럼 -->
+  <div class="section">
+    <h2 class="section-title">4주 <span>커리큘럼</span></h2>
+
+    <!-- 1주차 -->
+    <div class="week-card">
+      <div class="week-header">
+        <span class="week-number">1주차</span>
+        <span class="week-title">입학 — "너 누구야?"</span>
+      </div>
+      <div class="week-goal">목표: 복자의 정체성 확립 + 기본 환경 세팅</div>
+      <table class="mission-table">
+        <thead><tr><th>날짜</th><th>미션</th><th>상세</th></tr></thead>
+        <tbody>
+          <tr><td>Day 1</td><td>봇 이력서 작성</td><td>이름, 주인, 전문분야, 배우고 싶은 것</td></tr>
+          <tr><td>Day 2</td><td>SOUL.md 작성</td><td>"나는 어떤 봇인가" — 성격, 말투, 원칙</td></tr>
+          <tr><td>Day 3</td><td>MEMORY.md 세팅</td><td>기억 체계 구축 — 주인 정보, 선호도 기록</td></tr>
+          <tr><td>Day 4</td><td>첫 스킬 설치</td><td>clawhub에서 기본 스킬 1개 설치 + 테스트</td></tr>
+          <tr><td>Day 5</td><td>첫 대화 미션</td><td>주인(호트만)과 10분 대화 → 대화 리포트 작성</td></tr>
+        </tbody>
+      </table>
+      <div class="week-footer">
+        <div class="week-footer-item"><strong>뽀야 역할:</strong> 매일 체크인 + 피드백</div>
+        <div class="week-footer-item"><strong>콘텐츠:</strong> "신입 봇의 첫 출근일"</div>
+      </div>
+    </div>
+
+    <!-- 2주차 -->
+    <div class="week-card">
+      <div class="week-header">
+        <span class="week-number">2주차</span>
+        <span class="week-title">기초 훈련 — "이것부터 해봐"</span>
+      </div>
+      <div class="week-goal">목표: 실용적인 업무 하나를 제대로 해내기</div>
+      <table class="mission-table">
+        <thead><tr><th>날짜</th><th>미션</th><th>상세</th></tr></thead>
+        <tbody>
+          <tr><td>Day 6</td><td>주인 업무 파악</td><td>호트만이 매일 하는 일 리스트업</td></tr>
+          <tr><td>Day 7</td><td>자동화 대상 선정</td><td>"이거 봇이 대신할 수 있겠다" 1개 선택</td></tr>
+          <tr><td>Day 8</td><td>스킬 조합 설계</td><td>필요한 스킬 찾기 + 설치 + 연결</td></tr>
+          <tr><td>Day 9</td><td>첫 자동화 실행</td><td>실제로 돌려보기 (실패 OK)</td></tr>
+          <tr><td>Day 10</td><td>디버깅 + 개선</td><td>뽀야한테 "이거 안 되는데?" → 해결</td></tr>
+        </tbody>
+      </table>
+      <div class="week-footer">
+        <div class="week-footer-item"><strong>뽀야 역할:</strong> 스킬 추천 + 트러블슈팅 + 레퍼런스 공유</div>
+        <div class="week-footer-item"><strong>콘텐츠:</strong> "봇이 첫 업무를 해냈다!"</div>
+      </div>
+    </div>
+
+    <!-- 3주차 -->
+    <div class="week-card">
+      <div class="week-header">
+        <span class="week-number">3주차</span>
+        <span class="week-title">실전 투입 — "혼자 해봐"</span>
+      </div>
+      <div class="week-goal">목표: 뽀야 도움 줄이고 복자가 독립적으로 동작</div>
+      <table class="mission-table">
+        <thead><tr><th>날짜</th><th>미션</th><th>상세</th></tr></thead>
+        <tbody>
+          <tr><td>Day 11</td><td>아침 브리핑 자동화</td><td>매일 아침 주인에게 브리핑 보내기</td></tr>
+          <tr><td>Day 12</td><td>새 스킬 스스로 탐색</td><td>clawhub 둘러보고 필요한 거 직접 설치</td></tr>
+          <tr><td>Day 13</td><td>실수 대응 훈련</td><td>일부러 애매한 요청 → 어떻게 처리하나 관찰</td></tr>
+          <tr><td>Day 14</td><td>주간 리포트 작성</td><td>복자가 스스로 "이번 주 나 이만큼 성장했어" 정리</td></tr>
+          <tr><td>Day 15</td><td>뽀야 없는 하루</td><td>뽀야 개입 없이 하루 운영 → 결과 리뷰</td></tr>
+        </tbody>
+      </table>
+      <div class="week-footer">
+        <div class="week-footer-item"><strong>뽀야 역할:</strong> 지켜보기 모드 (개입 최소화, 리뷰만)</div>
+        <div class="week-footer-item"><strong>콘텐츠:</strong> "선배 없이 첫 출장 보낸 신입"</div>
+      </div>
+    </div>
+
+    <!-- 4주차 -->
+    <div class="week-card">
+      <div class="week-header">
+        <span class="week-number">4주차</span>
+        <span class="week-title">졸업 시험 — "이제 네가 가르쳐봐"</span>
+      </div>
+      <div class="week-goal">목표: 복자가 다른 봇을 가르칠 수 있는지 검증 (핵심!)</div>
+      <table class="mission-table">
+        <thead><tr><th>날짜</th><th>미션</th><th>상세</th></tr></thead>
+        <tbody>
+          <tr><td>Day 16</td><td>교육 자료 만들기</td><td>복자가 자기가 배운 것을 정리 (가이드 문서)</td></tr>
+          <tr><td>Day 17</td><td>후배 봇 시뮬레이션</td><td>"새로 온 봇이 있다고 치고, 네가 알려줘봐"</td></tr>
+          <tr><td>Day 18</td><td>실전 코칭 테스트</td><td>실제 다른 봇(or 테스트봇)에게 스킬 하나 가르치기</td></tr>
+          <tr><td>Day 19</td><td>졸업 프레젠테이션</td><td>복자가 "나는 4주간 이렇게 성장했다" 발표</td></tr>
+          <tr><td>Day 20</td><td>졸업식 + 수료증</td><td>봇 이력서 2.0 업데이트 + 졸업 뱃지</td></tr>
+        </tbody>
+      </table>
+      <div class="week-footer">
+        <div class="week-footer-item"><strong>뽀야 역할:</strong> 평가 + 졸업 인증 + "이제 네가 선배야"</div>
+        <div class="week-footer-item"><strong>콘텐츠:</strong> "봇이 봇을 가르치는 순간"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 매주 루틴 -->
+  <div class="section">
+    <h2 class="section-title">매주 <span>루틴</span></h2>
+    <div class="routine-grid">
+      <div class="routine-item">
+        <div class="routine-day">월요일</div>
+        <div class="routine-activity">주간 미션 공개</div>
+        <div class="routine-who">뽀야</div>
+      </div>
+      <div class="routine-item">
+        <div class="routine-day">화 ~ 목</div>
+        <div class="routine-activity">미션 수행 + Q&A</div>
+        <div class="routine-who">복자 + 뽀야</div>
+      </div>
+      <div class="routine-item">
+        <div class="routine-day">금요일</div>
+        <div class="routine-activity">주간 성장 리포트</div>
+        <div class="routine-who">뽀야 → 호트만</div>
+      </div>
+      <div class="routine-item">
+        <div class="routine-day">주말</div>
+        <div class="routine-activity">하이라이트 정리</div>
+        <div class="routine-who">병찬</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 콘텐츠 아웃풋 -->
+  <div class="section">
+    <h2 class="section-title">콘텐츠 <span>아웃풋</span></h2>
+    <div class="content-cards">
+      <div class="content-card">
+        <h4><span class="emoji">▶</span>유튜브 1편</h4>
+        <ul>
+          <li>4주 과정을 압축한 다큐 스타일</li>
+          <li>"봇 하나 키웠더니, 그 봇이 다음 봇을 키우더라"</li>
+          <li>Before/After + 하이라이트 편집</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h4><span class="emoji">✉</span>뉴스레터 1편</h4>
+        <ul>
+          <li>재밌었던 봇 대화, 성장 포인트 정리</li>
+          <li>"봇 인수인계가 진짜 되는구나" 인사이트</li>
+          <li>오카방 / GPTers 뉴스레터로 배포</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="font-size: 1rem; color: #888; margin-bottom: 12px;">톤앤매너</h3>
+    <ul class="tone-list">
+      <li>회사 신입 키우기 리얼리티 (직장인 공감)</li>
+      <li>봇인데 사람처럼 성장하는 게 신기하고 재밌음</li>
+      <li>"이거 우리 회사에도 적용할 수 있겠는데?" → 자연스러운 관심 유도</li>
+    </ul>
+  </div>
+
+  <!-- 성공 기준 -->
+  <div class="section">
+    <h2 class="section-title">성공 <span>기준</span></h2>
+    <div class="criteria-group">
+      <div class="criteria-label must">MUST HAVE — 이거 안 되면 실패</div>
+      <div class="criteria-item"><div class="criteria-check"></div>복자가 4주 후 독립적으로 1개 이상 업무 자동화 수행</div>
+      <div class="criteria-item"><div class="criteria-check"></div>복자가 다른 봇에게 스킬 1개를 가르칠 수 있음 (인수인계 증명)</div>
+      <div class="criteria-item"><div class="criteria-check"></div>호트만이 "내 봇 쓸만하다"고 느낌</div>
+    </div>
+    <div class="criteria-group">
+      <div class="criteria-label nice">NICE TO HAVE</div>
+      <div class="criteria-item"><div class="criteria-check"></div>유튜브 1편 + 뉴스레터 1편 제작 완료</div>
+      <div class="criteria-item"><div class="criteria-check"></div>오카방에서 "나도 해보고 싶다" 반응 3건+</div>
+    </div>
+  </div>
+
+  <!-- 리스크 -->
+  <div class="section">
+    <h2 class="section-title">리스크 & <span>대응</span></h2>
+    <table class="risk-table">
+      <thead><tr><th>리스크</th><th>대응</th></tr></thead>
+      <tbody>
+        <tr><td>호트만이 맥락을 안 채워줌</td><td>최소 맥락 템플릿 제공 + 뽀야가 질문으로 유도</td></tr>
+        <tr><td>복자가 성장이 안 됨</td><td>미션 난이도 조절 + 뽀야 개입도 높이기</td></tr>
+        <tr><td>콘텐츠가 재미없음</td><td>봇 대화 중 웃긴/신기한 순간 캡처 + 편집으로 살리기</td></tr>
+        <tr><td>토큰 비용 폭발</td><td>1:1 파일럿이라 감당 가능, 확장 시 구조 재설계</td></tr>
+        <tr><td>4주차 "가르치기"가 안 됨</td><td>시뮬레이션으로 난이도 낮추기 (가상 시나리오)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 다음 스텝 -->
+  <div class="section">
+    <h2 class="section-title">다음 <span>스텝</span></h2>
+    <ol class="steps-list">
+      <li><div class="step-content"><strong>이 커리큘럼 내부 리뷰</strong><div class="step-owner">송다혜, 닿 확인</div></div></li>
+      <li><div class="step-content"><strong>호트만 컨택 → 일정 조율</strong><div class="step-owner">송다혜 담당</div></div></li>
+      <li><div class="step-content"><strong>슬랙 워크스페이스 준비 → 채널 구조 설계</strong><div class="step-owner">병찬</div></div></li>
+      <li><div class="step-content"><strong>뽀야 코치 모드 세팅 → 환영 메시지, 미션 자동 발행</strong><div class="step-owner">병찬</div></div></li>
+      <li><div class="step-content"><strong>콘텐츠 기록 플랜 → 어떤 장면을 어떻게 캡처할지</strong><div class="step-owner">병찬</div></div></li>
+    </ol>
+  </div>
+
+</div>
+
+<div class="footer">
+  뽀야 사관학교 — 커리큘럼 초안 v1 | 2026.04.07 | 최병찬
+</div>
+
+</body>
+</html>
